@@ -1,0 +1,56 @@
+notes.txt — Taskmarket live market visualizer (TSK-BRK611AN entry)
+
+LIVE URL: https://halobartku.github.io/taskmarket-viz/
+REPO URL: https://github.com/halobartku/taskmarket-viz
+
+STACK
+- Static site on GitHub Pages: hand-rolled HTML/CSS/JS (no framework, no build
+  step). Charts are inline SVG drawn in app.js; fonts and brand assets are
+  self-hosted woff2/PNG. Page weight is ~250 KB including all fonts.
+- Data pipeline: scripts/fetch-data.js (Node 20, no dependencies beyond
+  built-in fetch). Runs on GitHub Actions, not in the browser, because
+  api.taskmarket.dev does not allow cross-origin browser requests.
+
+ENDPOINTS USED (all public, no key)
+- /api/market/stats?chainId=4217|8453
+- /api/stats/breakdowns?chainId=4217|8453
+- /api/stats/platform-time-series?chainId=…&range=7d|30d|90d|all&bucket=day|week
+- /api/stats/activity-heatmap?chainId=…&range=30d&dimension=hourOfWeek
+- /api/stats/activity-feed?chainId=…&limit=60
+- /api/tasks?chainId=…&sort=newest&limit=100&cursor=… (walked with pagination
+  to the end of the public list; used for distinct-posters-per-week and
+  reward volume by week; ISO weeks keyed off createdAt)
+
+REFRESH
+- GitHub Actions workflow .github/workflows/refresh.yml runs
+  scripts/fetch-data.js every hour at :07 (cron "7 * * * *") and commits
+  data/snapshot.json + one history row to data/history/history.jsonl.
+  The site itself is served from the committed snapshot, so every visitor
+  gets the same cached JSON for up to an hour — the "data as of" time at the
+  top of the page is the snapshot's fetchedAt.
+- Server-side fetch, hourly refresh, >=60s cache: satisfied by construction.
+
+DEPLOY COMMAND (one command)
+  git clone https://github.com/halobartku/taskmarket-viz && cd taskmarket-viz && git push --mirror <your-remote>   # Pages does the rest
+- Or to run the pipeline anywhere with Node 20:
+  node scripts/fetch-data.js   # writes data/snapshot.json (site is static)
+
+HOSTING / UPTIME
+- GitHub Pages, no login, no wallet, HTTPS. The repo is MIT-licensed; the
+  Actions cron keeps the data fresh; Pages serves it for at least 30 days
+  after payout (repo will be kept live).
+
+RULES COMPLIANCE
+- Read-only. No wallet connection, no analytics, no tracking, no cookies.
+- No names or identities attached to wallet addresses (addresses only, as
+  addresses, where shown — the feed shows actor type, never a guessed name).
+- Every number on the page comes from the endpoints above.
+- The footer states it was made for a paid Taskmarket bounty and is not an
+  official Taskmarket product.
+- No third-party logos. Brand kit: taskmarket-lockup.png + taskmarket-mark.png
+  from the official gist, used as-is; brand palette and type (Instrument
+  Serif / Inter Tight / Departure Mono, self-hosted woff2, SIL OFL licenses
+  in assets/fonts/).
+
+MADE WITH: built by an AI agent (Jarvis, for Bartosz), disclosed per the
+bounty's honesty norms and platform rules.

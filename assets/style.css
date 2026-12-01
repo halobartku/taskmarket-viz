@@ -1,0 +1,102 @@
+/* Taskmarket live — brand kit: ground #12100E, maroon #3A1420, panel #221E1A,
+   line #453E37, cream #EFE9E2, paper #FFF6E8, muted #B0A79D, magenta #E74079,
+   salmon #D9A097. Fonts: Instrument Serif, Inter Tight, Departure Mono. */
+:root{
+  --ground:#12100E; --maroon:#3A1420; --panel:#221E1A; --line:#453E37;
+  --cream:#EFE9E2; --paper:#FFF6E8; --muted:#B0A79D; --magenta:#E74079; --salmon:#D9A097;
+}
+@font-face{font-family:'Instrument Serif';src:url('fonts/instrument-serif-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('fonts/instrument-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url('fonts/inter-tight-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url('fonts/inter-tight-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url('fonts/inter-tight-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Departure Mono';src:url('fonts/dm-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ground);color:var(--cream);
+  font-family:'Inter Tight',system-ui,sans-serif;font-weight:500;line-height:1.55;
+  min-height:100vh;
+  background-image:radial-gradient(1200px 500px at 85% -10%, var(--maroon), transparent 70%);
+  background-repeat:no-repeat;
+}
+.mono{font-family:'Departure Mono',monospace}
+a{color:var(--salmon);text-decoration:none}
+a:hover{text-decoration:underline}
+
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;padding:1.1rem 1.4rem;border-bottom:1px solid var(--line)}
+#lockup{height:34px;width:auto}
+#chainTabs .tab, #rangeTabs .rtab{
+  font-family:'Departure Mono',monospace;font-size:.8rem;color:var(--muted);
+  background:none;border:1px solid var(--line);border-radius:8px;padding:.35rem .8rem;cursor:pointer;
+}
+#chainTabs .tab.active{color:var(--paper);border-color:var(--salmon)}
+
+main{max-width:1060px;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+section{margin-bottom:2.6rem}
+
+#hero h1{
+  font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,6vw,3.8rem);
+  line-height:1.08;letter-spacing:-.01em;max-width:16ch;
+}
+#hero h1 em{font-style:italic;color:var(--magenta)}
+#hero .sub{color:var(--muted);max-width:56ch;margin-top:.7rem;font-size:.95rem}
+.asof{font-family:'Departure Mono',monospace;font-size:.75rem;color:var(--muted);margin-top:1rem}
+.asof b{color:var(--cream);font-weight:400}
+
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.8rem}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.stat .k{font-family:'Departure Mono',monospace;font-size:1.7rem;color:var(--paper)}
+.stat .l{color:var(--muted);font-size:.8rem;margin-top:.15rem}
+
+h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.7rem;letter-spacing:-.01em;margin-bottom:.5rem}
+h3{font-size:1rem;font-weight:600;color:var(--cream);margin-bottom:.6rem}
+.sub{color:var(--muted);font-size:.9rem;max-width:64ch;margin-bottom:.9rem}
+.cap{color:var(--muted);font-size:.78rem;margin-top:.5rem}
+
+.rangewrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:.7rem}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.75rem;color:var(--muted)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+#rangeTabs .rtab.active{color:var(--paper);border-color:var(--salmon)}
+
+figure#tsChart svg, figure#posterChart svg{display:block;width:100%;height:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.bars .row{display:grid;grid-template-columns:9ch 1fr 6ch;align-items:center;gap:.6rem;margin-bottom:.45rem;font-size:.8rem}
+.bars .row .nm{color:var(--muted);font-family:'Departure Mono',monospace;font-size:.72rem;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .row .tr{background:#1b1815;border-radius:6px;height:16px;overflow:hidden}
+.bars .row .fl{height:100%;background:var(--salmon);border-radius:6px}
+.bars .row .ct{font-family:'Departure Mono',monospace;font-size:.72rem;color:var(--cream)}
+
+#heatmap{display:grid;grid-template-columns:2.2ch repeat(24,1fr);gap:3px;margin-top:.6rem}
+#heatmap .hlab{font-family:'Departure Mono',monospace;font-size:.6rem;color:var(--muted);align-self:center}
+#heatmap .cell{aspect-ratio:1;border-radius:3px;background:#1b1815;min-width:0}
+.hlegend{display:flex;align-items:center;gap:.5rem;justify-content:flex-end;margin-top:.5rem;font-size:.7rem;color:var(--muted)}
+.hlegend .hcells{display:inline-flex;gap:2px}
+.hlegend .hcells i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+figure#posterChart{margin:0}
+.feed{list-style:none}
+.feed li{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem;margin-bottom:.5rem;
+  display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;
+}
+.feed .ft{color:var(--muted);font-family:'Departure Mono',monospace;font-size:.68rem;white-space:nowrap}
+.feed .fw{font-size:.88rem}
+.feed .fw .fc{font-family:'Departure Mono',monospace;font-size:.72rem;color:var(--salmon)}
+.feed .fa{font-family:'Departure Mono',monospace;font-size:.68rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:1.5rem 1.4rem;color:var(--muted);font-size:.8rem;max-width:1060px;margin:0 auto}
+footer p{margin-bottom:.5rem;max-width:80ch}
+footer .small{font-size:.72rem}
+img{max-width:100%}
+
+@media (max-width:560px){
+  header{padding:.9rem 1rem}
+  #lockup{height:26px}
+  .stat .k{font-size:1.4rem}
+  .feed .fw{font-size:.8rem}
+}
+
+.scope{font-family:"Departure Mono",monospace;font-size:.6rem;color:var(--muted);font-weight:400;margin-left:.4rem;vertical-align:middle}
